@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocky Game</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
+h1{margin:10px}
+#game{width:100%;height:300px;background:#222;position:relative;overflow:hidden;border-top:3px solid #fff;border-bottom:3px solid #fff}
+#rocky{width:50px;height:50px;background:orange;border-radius:10px;position:absolute;bottom:0;left:30px;font-size:35px;line-height:50px}
+#rock{width:30px;height:40px;background:red;position:absolute;bottom:0;right:0}
+button{padding:12px 25px;font-size:18px;background:orange;border:none;border-radius:10px;margin-top:15px}
+</style>
+</head>
+<body>
+<h1>ROCKY GAME</h1>
+<p>Score: <span id="score">0</span></p>
+<div id="game"><div id="rocky">R</div><div id="rock"></div></div>
+<button onclick="jump()">JUMP</button>
+<p>Tap JUMP ya screen pe tap karo</p>
+<script>
+let rocky=document.getElementById("rocky");
+let rock=document.getElementById("rock");
+let scoreEl=document.getElementById("score");
+let score=0, jumping=false, pos=0;
+function jump(){
+if(jumping) return;
+jumping=true;
+let up=setInterval(()=>{
+if(pos>=120){clearInterval(up);
+let down=setInterval(()=>{
+if(pos<=0){clearInterval(down);jumping=false;}
+else{pos-=5;rocky.style.bottom=pos+"px";}
+},15);
+}else{pos+=5;rocky.style.bottom=pos+"px";}
+},15);
+}
+document.body.addEventListener("click",jump);
+let rockPos=window.innerWidth;
+setInterval(()=>{
+rockPos-=6;
+if(rockPos<-30){rockPos=window.innerWidth;score++;scoreEl.textContent=score;}
+rock.style.right=(window.innerWidth-rockPos-30)+"px";
+let rTop=rocky.getBoundingClientRect();
+let oTop=rock.getBoundingClientRect();
+if(rTop.right>oTop.left+5 && rTop.left<oTop.right-5 && rTop.bottom>oTop.top+5){
+alert("Game Over! Score: "+score);score=0;scoreEl.textContent=0;rockPos=window.innerWidth;
+}
+},20);
+</script>
+</body>
+</html>
